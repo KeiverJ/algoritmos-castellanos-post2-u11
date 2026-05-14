@@ -81,10 +81,11 @@ public sealed interface Result<T, E extends Throwable> permits Result.Ok, Result
      * @return valor contenido en {@link Ok}
      * @throws RuntimeException si el resultado es {@link Err}
      */
+    @SuppressWarnings("unchecked")
     default T getOrThrow() {
         return switch (this) {
-            case Ok<T, E> ok -> ok.value();
-            case Err<T, E> err -> throw new RuntimeException(err.error());
+            case Ok ok -> (T) ok.value();
+            case Err err -> throw new RuntimeException((Throwable) err.error());
         };
     }
 
@@ -96,10 +97,11 @@ public sealed interface Result<T, E extends Throwable> permits Result.Ok, Result
      * @param <U> tipo del nuevo valor
      * @return nuevo {@code Result} con el valor transformado o el error original
      */
+    @SuppressWarnings("unchecked")
     default <U> Result<U, E> map(Function<T, U> fn) {
         return switch (this) {
-            case Ok<T, E> ok -> Result.ok(fn.apply(ok.value()));
-            case Err<T, E> err -> Result.err(err.error());
+            case Ok ok -> Result.ok(fn.apply((T) ok.value()));
+            case Err err -> Result.err((E) err.error());
         };
     }
 
@@ -111,10 +113,11 @@ public sealed interface Result<T, E extends Throwable> permits Result.Ok, Result
      * @param <U> tipo del nuevo valor
      * @return resultado de aplicar la función o el error original
      */
+    @SuppressWarnings("unchecked")
     default <U> Result<U, E> flatMap(Function<T, Result<U, E>> fn) {
         return switch (this) {
-            case Ok<T, E> ok -> fn.apply(ok.value());
-            case Err<T, E> err -> Result.err(err.error());
+            case Ok ok -> fn.apply((T) ok.value());
+            case Err err -> Result.err((E) err.error());
         };
     }
 }
