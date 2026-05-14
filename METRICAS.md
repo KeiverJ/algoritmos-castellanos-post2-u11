@@ -6,8 +6,8 @@
 |--------------------------|----------------------|
 | Tests ejecutados         | 26                   |
 | Tests fallidos           | 0                    |
-| Cobertura instrucciones  | ≥ 80%                |
-| Cobertura ramas          | ≥ 70%                |
+| Cobertura instrucciones  | 100% (300/300)       |
+| Cobertura ramas          | 100% (18/18)         |
 | Warnings de compilación  | 0                    |
 | Verificación JaCoCo      | ✅ Pasó              |
 

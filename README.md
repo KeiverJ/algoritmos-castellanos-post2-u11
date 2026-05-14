@@ -35,6 +35,10 @@ algoritmos-castellanos-post2-u11/
 ├── README.md
 ├── METRICAS.md
 ├── .gitignore
+├── capturas/
+│   ├── 01-tests-exitosos.png
+│   ├── 02-cobertura-jacoco.png
+│   └── 03-jacoco-reporte.png
 ├── docs/adr/
 │   ├── ADR-001-result-type-for-error-handling.md
 │   └── ADR-002-graceful-degradation-chain.md
@@ -144,7 +148,7 @@ Cada degradación emite un `log.warn()` para trazabilidad operativa.
 | `ResultTest`                    | 9     | isOk, isErr, getOrThrow, map, flatMap |
 | `UserServiceTest`               | 9     | findById (éxito, null, blanco, no encontrado), register (éxito, email inválido, duplicado), constructor |
 | `ProductCatalogServiceTest`     | 8     | Nivel 1 (DB ok), Nivel 2 (caché), Nivel 3 (estático por fallo, vacío, null), constructor |
-| **Total**                       | **26** | **≥80% instrucciones, ≥70% ramas** |
+| **Total**                       | **26** | **100% instrucciones, 100% ramas** |
 
 Validación:
 ```
@@ -154,13 +158,39 @@ mvn clean verify
 # [INFO] BUILD SUCCESS
 ```
 
+### Cobertura JaCoCo por paquete
+
+| Paquete | Instrucciones | Ramas |
+|---------|---------------|-------|
+| `com.diseno.calidad.service` | 100% (154/154) | 100% (12/12) |
+| `com.diseno.calidad.result` | 100% (110/110) | 100% (6/6) |
+| `com.diseno.calidad.model` | 100% (24/24) | n/a |
+| `com.diseno.calidad.exception` | 100% (12/12) | n/a |
+| **Total** | **100% (300/300)** | **100% (18/18)** |
+
+---
+
+## Evidencia de Ejecución
+
+### Tests exitosos (`mvn clean test`)
+
+![Tests exitosos](capturas/01-tests-exitosos.png)
+
+### Verificación de cobertura (`mvn clean verify`)
+
+![Cobertura verificada](capturas/02-cobertura-jacoco.png)
+
+### Reporte JaCoCo en navegador
+
+![Reporte JaCoCo](capturas/03-jacoco-reporte.png)
+
 ---
 
 ## Cobertura de Rúbrica
 
 | Criterio | Evidencia | Peso |
 |----------|-----------|------|
-| **Implementación** | `Result<T,E>` con sealed interface + pattern matching; `ProductCatalogService` con 3 niveles de fallback; compila sin warnings | 40% ✅ |
-| **Funcionalidad** | 26 tests pasan; cobertura ≥80%; los 3 caminos de degradación probados | 25% ✅ |
-| **Documentación** | ADR-001 y ADR-002 con todos los campos MADR; README enlaza a ADRs | 20% ✅ |
-| **Estilo y convenciones** | Sealed interface, records, switch expressions, Javadoc en métodos públicos | 15% ✅ |
+| **Implementación** | `Result<T,E>` con sealed interface + pattern matching; `ProductCatalogService` con 3 niveles de fallback; compila sin warnings | 40% |
+| **Funcionalidad** | 26 tests pasan; cobertura 100% instrucciones y ramas; los 3 caminos de degradación probados | 25% |
+| **Documentación** | ADR-001 y ADR-002 con todos los campos MADR; README enlaza a ADRs | 20% |
+| **Estilo y convenciones** | Sealed interface, records, switch expressions, Javadoc en métodos públicos | 15% |
